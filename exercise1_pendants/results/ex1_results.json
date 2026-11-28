@@ -1,0 +1,485 @@
+{
+ "mesh_table": {
+  "diamond": {
+   "vertices": 384,
+   "triangles": 673,
+   "edges": 1057,
+   "clockwise triangles": 318,
+   "edge counts {1,2} only (conforming)": true,
+   "boundary edges": 95,
+   "boundary loops": 2,
+   "outer loops": 1,
+   "holes": 1,
+   "Euler V-E+T": 0,
+   "1 - #holes": 0,
+   "|Omega| (sum of |areas|)": 2.6919429455462245,
+   "sum of signed areas (WRONG)": 0.14335595074405444,
+   "perimeter": 9.331576002195993,
+   "h_max (longest edge)": 0.1267058246320576,
+   "shortest boundary edge": 0.09428095129876428
+  },
+  "heart": {
+   "vertices": 1560,
+   "triangles": 2857,
+   "edges": 4417,
+   "clockwise triangles": 1299,
+   "edge counts {1,2} only (conforming)": true,
+   "boundary edges": 263,
+   "boundary loops": 2,
+   "outer loops": 1,
+   "holes": 1,
+   "Euler V-E+T": 0,
+   "1 - #holes": 0,
+   "|Omega| (sum of |areas|)": 2.3323192948742246,
+   "sum of signed areas (WRONG)": 0.26177714536064717,
+   "perimeter": 9.926537580893665,
+   "h_max (longest edge)": 0.12273660880426528,
+   "shortest boundary edge": 0.0031959364824727023
+  },
+  "sky": {
+   "vertices": 21841,
+   "triangles": 42312,
+   "edges": 64158,
+   "clockwise triangles": 20473,
+   "edge counts {1,2} only (conforming)": true,
+   "boundary edges": 1380,
+   "boundary loops": 7,
+   "outer loops": 1,
+   "holes": 6,
+   "Euler V-E+T": -5,
+   "1 - #holes": -5,
+   "|Omega| (sum of |areas|)": 3.0084440790737244,
+   "sum of signed areas (WRONG)": 0.26447253199248044,
+   "perimeter": 12.634303568457801,
+   "h_max (longest edge)": 0.11882244501579411,
+   "shortest boundary edge": 0.001497073478490631
+  }
+ },
+ "triangle_tests": [
+  {
+   "sampler": "eq. (2) (correct)",
+   "max |mean - centroid|": 0.00027702886714409125,
+   "max |cov - theory|": 0.0004019118430478308,
+   "cells hit": 64,
+   "chi2 p-value (64 cells)": 0.4328846328501832,
+   "KS p-value lambda_A ~ Beta(1,2)": 0.39679840670220945,
+   "outside triangle": 0
+  },
+  {
+   "sampler": "Dirichlet via exponentials (correct)",
+   "max |mean - centroid|": 0.0009745725193595067,
+   "max |cov - theory|": 0.0003365508929585592,
+   "cells hit": 64,
+   "chi2 p-value (64 cells)": 0.08876910104347624,
+   "KS p-value lambda_A ~ Beta(1,2)": 0.8143613925101771,
+   "outside triangle": 0
+  },
+  {
+   "sampler": "normalized uniforms (WRONG)",
+   "max |mean - centroid|": 0.00029041691511833,
+   "max |cov - theory|": 0.1625224238785479,
+   "cells hit": 64,
+   "chi2 p-value (64 cells)": 0.0,
+   "KS p-value lambda_A ~ Beta(1,2)": 0.0,
+   "outside triangle": 0
+  },
+  {
+   "sampler": "no square root, s = u1 (WRONG)",
+   "max |mean - centroid|": 0.333277716826863,
+   "max |cov - theory|": 0.11124953520498349,
+   "cells hit": 64,
+   "chi2 p-value (64 cells)": 0.0,
+   "KS p-value lambda_A ~ Beta(1,2)": 0.0,
+   "outside triangle": 0
+  }
+ ],
+ "mesh_sampler_tests": [
+  {
+   "geometry": "diamond",
+   "triangles": 673,
+   "chi2 p (triangles)": 0.9004027878296217,
+   "chi2 p (16x16 cells)": 0.2542435390965427,
+   "KS p |X| vs rejection": 0.9356939569923756,
+   "max |freq - area share| (cells)": 0.00022696736710361206,
+   "time per 10^6 samples [s]": 0.39456580008845776
+  },
+  {
+   "geometry": "heart",
+   "triangles": 2857,
+   "chi2 p (triangles)": 0.1979726314127349,
+   "chi2 p (16x16 cells)": 0.16002104986531795,
+   "KS p |X| vs rejection": 0.9426396450470969,
+   "max |freq - area share| (cells)": 0.0002056599763851745,
+   "time per 10^6 samples [s]": 0.42287929996382445
+  },
+  {
+   "geometry": "sky",
+   "triangles": 42312,
+   "chi2 p (triangles)": 0.2808907548123597,
+   "chi2 p (16x16 cells)": 0.14619129807759945,
+   "KS p |X| vs rejection": 0.23628107556193412,
+   "max |freq - area share| (cells)": 0.0002207146210179223,
+   "time per 10^6 samples [s]": 0.47273469995707273
+  }
+ ],
+ "reference": [
+  {
+   "geometry": "diamond",
+   "|Omega|": 2.6919429455462245,
+   "perimeter": 9.331576002195993,
+   "holes": 1,
+   "p (quad_segs=64)": 0.17332146499974843,
+   "p (256)": 0.1733217395732667,
+   "p exact (1024)": 0.17332175677308492,
+   "|p(1024)-p(256)|": 1.7199818236335318e-08,
+   "MC 10^6 check": 0.173079,
+   "MC s.e.": 0.00037831555579833086,
+   "Steiner delta*Per/|Omega|": 0.17332417868727368
+  },
+  {
+   "geometry": "heart",
+   "|Omega|": 2.3323192948742246,
+   "perimeter": 9.926537580893665,
+   "holes": 1,
+   "p (quad_segs=64)": 0.21256667332656032,
+   "p (256)": 0.2125671030256855,
+   "p exact (1024)": 0.21256712991291982,
+   "|p(1024)-p(256)|": 2.6887234327865883e-08,
+   "MC 10^6 check": 0.212371,
+   "MC s.e.": 0.0004089860124246305,
+   "Steiner delta*Per/|Omega|": 0.21280400163711238
+  },
+  {
+   "geometry": "sky",
+   "|Omega|": 3.0084440790737244,
+   "perimeter": 12.634303568457801,
+   "holes": 6,
+   "p (quad_segs=64)": 0.20951039988869646,
+   "p (256)": 0.20951201945826214,
+   "p exact (1024)": 0.20951212017629017,
+   "|p(1024)-p(256)|": 1.0071802802880114e-07,
+   "MC 10^6 check": 0.209723,
+   "MC s.e.": 0.00040711087343744577,
+   "Steiner delta*Per/|Omega|": 0.2099806949436102
+  }
+ ],
+ "mc": [
+  {
+   "geometry": "diamond",
+   "failures k": 182,
+   "p_hat": 0.182,
+   "SE (plug-in)": 0.012201475320632338,
+   "SE (exact p)": 0.011970017769501283,
+   "p exact": 0.17332175677308492,
+   "error": 0.008678243226915072,
+   "Wald CI": "[0.1581, 0.2059]",
+   "Wald width": 0.04782890437338738,
+   "Wald covers": true,
+   "Wilson CI": "[0.1593, 0.2071]",
+   "Wilson width": 0.047799303940232074,
+   "Wilson covers": true,
+   "Agresti-Coull CI": "[0.1593, 0.2071]",
+   "Agresti-Coull width": 0.04786098893109764,
+   "Agresti-Coull covers": true,
+   "Clopper-Pearson CI": "[0.1585, 0.2073]",
+   "Clopper-Pearson width": 0.04878919617872721,
+   "Clopper-Pearson covers": true,
+   "time [ms]": 5.322800017893314
+  },
+  {
+   "geometry": "heart",
+   "failures k": 211,
+   "p_hat": 0.211,
+   "SE (plug-in)": 0.012902674141432851,
+   "SE (exact p)": 0.012937632905346467,
+   "p exact": 0.21256712991291982,
+   "error": -0.0015671299129198235,
+   "Wald CI": "[0.1857, 0.2363]",
+   "Wald width": 0.050577553242929285,
+   "Wald covers": true,
+   "Wilson CI": "[0.1868, 0.2374]",
+   "Wilson width": 0.050529120877558786,
+   "Wilson covers": true,
+   "Agresti-Coull CI": "[0.1868, 0.2374]",
+   "Agresti-Coull width": 0.050577323849702094,
+   "Agresti-Coull covers": true,
+   "Clopper-Pearson CI": "[0.1861, 0.2376]",
+   "Clopper-Pearson width": 0.051529918224822724,
+   "Clopper-Pearson covers": true,
+   "time [ms]": 2.7073000092059374
+  },
+  {
+   "geometry": "sky",
+   "failures k": 218,
+   "p_hat": 0.218,
+   "SE (plug-in)": 0.0130566458173606,
+   "SE (exact p)": 0.01286921876710183,
+   "p exact": 0.20951212017629017,
+   "error": 0.008487879823709826,
+   "Wald CI": "[0.1924, 0.2436]",
+   "Wald width": 0.05118111112184465,
+   "Wald covers": true,
+   "Wilson CI": "[0.1935, 0.2446]",
+   "Wilson width": 0.051128662624469856,
+   "Wilson covers": true,
+   "Agresti-Coull CI": "[0.1935, 0.2447]",
+   "Agresti-Coull width": 0.05117402211380001,
+   "Agresti-Coull covers": true,
+   "Clopper-Pearson CI": "[0.1928, 0.2449]",
+   "Clopper-Pearson width": 0.05213177599860247,
+   "Clopper-Pearson covers": true,
+   "time [ms]": 3.786400076933205
+  }
+ ],
+ "exact_coverage_N1000": {
+  "Wald": [
+   0.948516697913004,
+   0.9462703495217126,
+   0.9474646129685095
+  ],
+  "Wilson": [
+   0.9503918509678748,
+   0.9467879919057516,
+   0.948052006422568
+  ],
+  "Agresti-Coull": [
+   0.9503918509678748,
+   0.9467879919057516,
+   0.948052006422568
+  ],
+  "Clopper-Pearson": [
+   0.9551778238100241,
+   0.9556258056296245,
+   0.9524720370560386
+  ]
+ },
+ "is_design": [
+  {
+   "candidate": "A: lam=0.5",
+   "predicted VRF with pilot p": 3.2892161536186184,
+   "predicted VRF with exact p": 3.210305228596157,
+   "kind of prediction": "exact"
+  },
+  {
+   "candidate": "A: lam=0.9",
+   "predicted VRF with pilot p": 7.858952420235404,
+   "predicted VRF with exact p": 7.31985844394179,
+   "kind of prediction": "exact"
+  },
+  {
+   "candidate": "A: lam=1 (uniform on cover)",
+   "predicted VRF with pilot p": 10.139483537477041,
+   "predicted VRF with exact p": 9.233363765362023,
+   "kind of prediction": "exact"
+  },
+  {
+   "candidate": "B: lam0=0.2",
+   "predicted VRF with pilot p": 13.373520621297668,
+   "predicted VRF with exact p": 11.80508591106107,
+   "kind of prediction": "lower bound"
+  },
+  {
+   "candidate": "B: lam0=0.05",
+   "predicted VRF with pilot p": 30.73005692201403,
+   "predicted VRF with exact p": 23.293985557899738,
+   "kind of prediction": "lower bound"
+  },
+  {
+   "candidate": "B: lam0=0 (pure tubes)",
+   "predicted VRF with pilot p": 48.496475543619866,
+   "predicted VRF with exact p": 32.116990747741234,
+   "kind of prediction": "lower bound"
+  }
+ ],
+ "is_validation": [
+  {
+   "candidate": "A: lam=0.5",
+   "mean (should be p)": 0.20967990171635348,
+   "s.e.": 0.0005079148640198646,
+   "z = (mean - p)/s.e.": 0.33033398301323075,
+   "N*Var": 0.05159550181846351,
+   "VRF (empirical)": 3.209907566327028,
+   "Kish ESS/N (weights only)": 0.6472212227876069,
+   "max weight": 2.0000000000000004,
+   "time per sample [us]": 6.861697999993339,
+   "predicted VRF with exact p": 3.210305228596157,
+   "time per sample, MC [us]": 4.566884999512695
+  },
+  {
+   "candidate": "A: lam=0.9",
+   "mean (should be p)": 0.20946238626805333,
+   "s.e.": 0.0003363840213735254,
+   "z = (mean - p)/s.e.": -0.14784860479926865,
+   "N*Var": 0.02263084196708488,
+   "VRF (empirical)": 7.318189571400172,
+   "Kish ESS/N (weights only)": 0.13992303144727836,
+   "max weight": 10.000000000000004,
+   "time per sample [us]": 8.136129500344396,
+   "predicted VRF with exact p": 7.31985844394179,
+   "time per sample, MC [us]": 4.566884999512695
+  },
+  {
+   "candidate": "A: lam=1 (uniform on cover)",
+   "mean (should be p)": 0.20911766102609347,
+   "s.e.": 0.0002998798538016943,
+   "z = (mean - p)/s.e.": -1.315390631267786,
+   "N*Var": 0.017985585343225106,
+   "VRF (empirical)": 9.208307014478748,
+   "Kish ESS/N (weights only)": 1.0,
+   "max weight": 0.29512424376543556,
+   "time per sample [us]": 8.988050500047393,
+   "predicted VRF with exact p": 9.233363765362023,
+   "time per sample, MC [us]": 4.566884999512695
+  },
+  {
+   "candidate": "B: lam0=0.2",
+   "mean (should be p)": 0.2096817173349843,
+   "s.e.": 0.00023763821930995033,
+   "z = (mean - p)/s.e.": 0.7136779562925861,
+   "N*Var": 0.011294384655360808,
+   "VRF (empirical)": 14.663640094541757,
+   "Kish ESS/N (weights only)": 0.2489497573507255,
+   "max weight": 5.0,
+   "time per sample [us]": 25.450369500322267,
+   "predicted VRF with exact p": 11.80508591106107,
+   "time per sample, MC [us]": 4.566884999512695
+  },
+  {
+   "candidate": "B: lam0=0.05",
+   "mean (should be p)": 0.209442450807656,
+   "s.e.": 0.00015300424982791984,
+   "z = (mean - p)/s.e.": -0.45534270265387145,
+   "N*Var": 0.0046820600930809015,
+   "VRF (empirical)": 35.37263264097628,
+   "Kish ESS/N (weights only)": 0.06333458662520566,
+   "max weight": 20.0,
+   "time per sample [us]": 28.734330000006594,
+   "predicted VRF with exact p": 23.293985557899738,
+   "time per sample, MC [us]": 4.566884999512695
+  },
+  {
+   "candidate": "B: lam0=0 (pure tubes)",
+   "mean (should be p)": 0.20940572339817912,
+   "s.e.": 0.00011872858439022548,
+   "z = (mean - p)/s.e.": -0.8961344789672713,
+   "N*Var": 0.0028192953502613784,
+   "VRF (empirical)": 58.74403746318083,
+   "Kish ESS/N (weights only)": 0.9395911946987863,
+   "max weight": 0.2341248831226227,
+   "time per sample [us]": 27.29975599970203,
+   "predicted VRF with exact p": 32.116990747741234,
+   "time per sample, MC [us]": 4.566884999512695
+  }
+ ],
+ "is_final": {
+  "MC (part iii)": {
+   "estimate": "0.218",
+   "estimated variance of one term": "0.17047600000000002",
+   "SE": "0.0130566458173606",
+   "95% CI": "[0.1935, 0.2446] (Wilson)",
+   "CI width": "0.051128662624469856",
+   "covers exact p": "True",
+   "Kish ESS (weights)": "1000",
+   "f-aware ESS = N*VRF": "1000",
+   "setup time [s]": "0.0",
+   "sampling time [ms]": "3.786400076933205",
+   "VRF = Var_MC / Var_IS (estimated)": "1.0",
+   "exact p": "0.20951212017629017"
+  },
+  "IS (tubes, lam0=0)": {
+   "estimate": "0.21256068069323397",
+   "estimated variance of one term": "0.0025237313706551684",
+   "SE": "0.0015886256231897962",
+   "95% CI": "[0.2094, 0.2157] (t)",
+   "CI width": "0.006234851853208601",
+   "covers exact p": "True",
+   "Kish ESS (weights)": "947.1480956386653",
+   "f-aware ESS = N*VRF": "67549.18609096811",
+   "setup time [s]": "0.017762099974788725",
+   "sampling time [ms]": "22.952199913561344",
+   "VRF = Var_MC / Var_IS (estimated)": "67.54918609096812",
+   "exact p": "0.20951212017629017"
+  }
+ },
+ "is_repetitions": {
+  "MC": {
+   "mean - p": -2.612017629019525e-05,
+   "s.e. of mean": 0.00028111993207188997,
+   "empirical SD": 0.012572065558857386,
+   "theoretical SD": 0.01286921876710183,
+   "coverage 95%": 0.9525,
+   "coverage 95% (Wald)": 0.95,
+   "time per estimate [ms]": 4.609188400732819,
+   "VRF (empirical, over repetitions)": 1.0,
+   "work-normalized efficiency VRF*t_MC/t_IS": 1.0,
+   "... including IS setup once per estimate": 1.0
+  },
+  "IS": {
+   "mean - p": -1.3070790523705966e-05,
+   "s.e. of mean": 3.763682291333754e-05,
+   "empirical SD": 0.0016831698898268884,
+   "theoretical SD": NaN,
+   "coverage 95%": 0.946,
+   "coverage 95% (Wald)": NaN,
+   "time per estimate [ms]": 24.70988369989209,
+   "VRF (empirical, over repetitions)": 55.79012920000518,
+   "work-normalized efficiency VRF*t_MC/t_IS": 10.406654256538335,
+   "... including IS setup once per estimate": 6.054513920369219
+  }
+ },
+ "course_helper": {
+  "diamond": {
+   "true loops": "2.0",
+   "course circuits": "3.0",
+   "inferred segments": "94.0",
+   "true boundary edges": "95.0",
+   "false segments": "1.0",
+   "longest false segment": "0.06060599999999999",
+   "zero-length segments (NaN risk)": "1.0",
+   "p exact": "0.17332175677308492",
+   "p_hat exact distance": "0.17196",
+   "bias: dist2AB quirk only": "0.0",
+   "bias: quirk + greedy chaining": "-0.003290000000000015",
+   "paired s.e. of bias": "0.00018108585510985997",
+   "points classified differently": "0.00329"
+  },
+  "heart": {
+   "true loops": "2.0",
+   "course circuits": "2.0",
+   "inferred segments": "263.0",
+   "true boundary edges": "263.0",
+   "false segments": "0.0",
+   "longest false segment": "0.0",
+   "zero-length segments (NaN risk)": "0.0",
+   "p exact": "0.21256712991291982",
+   "p_hat exact distance": "0.21299",
+   "bias: dist2AB quirk only": "0.011669999999999986",
+   "bias: quirk + greedy chaining": "0.011499999999999982",
+   "paired s.e. of bias": "0.0003371626266156553",
+   "points classified differently": "0.0115"
+  },
+  "sky": {
+   "true loops": "7.0",
+   "course circuits": "6.0",
+   "inferred segments": "1380.0",
+   "true boundary edges": "1380.0",
+   "false segments": "34.0",
+   "longest false segment": "0.11527534194700963",
+   "zero-length segments (NaN risk)": "0.0",
+   "p exact": "0.20951212017629017",
+   "p_hat exact distance": "0.20794",
+   "bias: dist2AB quirk only": "0.04025999999999999",
+   "bias: quirk + greedy chaining": "0.062340000000000007",
+   "paired s.e. of bias": "0.0007645541769102398",
+   "points classified differently": "0.06234"
+  }
+ },
+ "setup": {
+  "A_seconds": 2.5015592999989167,
+  "B_seconds": 0.017762099974788725,
+  "a_cover": 0.2951242437654355,
+  "M_over_Omega": 0.23412488312262267,
+  "n_rect": 1380,
+  "n_sectors": 408
+ }
+}
