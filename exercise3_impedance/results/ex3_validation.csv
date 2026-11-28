@@ -2,7 +2,7 @@ check,value
 units: |Z| at box centre in a physically plausible range [ohm],50.139
 reactance > 0 on B (analytic min) [ohm],1.2778
 reference E|Z| uniform: GL vs analytic-R difference,0.00e+00
-reference E|Z| exponential: tanh-sinh vs Gauss-Laguerre difference,2.13e-14
+reference E|Z| exponential: tanh-sinh vs Gauss-Laguerre difference,2.84e-14
 "MC N=75 coverage of 99% t-CI (uniform, 20000 reps)",0.9900 ± 0.0007
 MC N=75 empirical sd vs sigma/sqrt(N) (uniform),1.2351 vs 1.2327
 "MC N=75 coverage of 99% t-CI (exponential, 20000 reps)",0.9896 ± 0.0007
